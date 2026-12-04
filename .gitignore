@@ -1,0 +1,32 @@
+# Secrets & local environment files (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+local.properties
+
+# Generated packages, local PDFs & internal reference/checklists
+*.apk
+*.aab
+SovereignGuard_*.pdf
+COMMIT_README.md
+task.md
+testing/
+
+# OS, IDE & dependency caches
+.DS_Store
+.idea/
+*.iml
+.flutter-plugins-dependencies
+node_modules/
+dist/
+build/
+.dart_tool/
+.gradle/
+android_app/build/
+smart_contracts/artifacts/
+smart_contracts/deployments/*
+!smart_contracts/deployments/signet.json
