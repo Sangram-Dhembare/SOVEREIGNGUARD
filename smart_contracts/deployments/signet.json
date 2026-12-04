@@ -1,0 +1,18 @@
+{
+  "network": "tachi-signet-1",
+  "rpcUrl": "https://rpc-signet.tachibtc.com",
+  "ownerEvm": "0x1022c643454f0d65c0a492246e016155b7c66c7f",
+  "agentEvm": "0x228733745ed92d4a960db13c39b0e545c7a8b875",
+  "contracts": {
+    "MockSignetYieldPool": {
+      "address": "0x34e434530c0eb23f4917572b092877c0da3c6733",
+      "txHash": "b73e733a0cb9399319b59dcb11c20499ea7cdd1b6ab42011150bca059bee5622"
+    },
+    "GuardedVault": {
+      "address": "0xbed5ac131e4f2c07cc3545cba4c619a0e7486fe5",
+      "txHash": "9f494231fabf9280e95d70dd6a57afb06a243be3e8ae8f3583007832e131271f"
+    }
+  },
+  "whitelistTxHash": "852ce9833fc19123fff440f1e1f8f7696b5f3088d1363c1f007ac3950a8f9c8d",
+  "deployedAt": "2026-12-03T15:45:11.313Z"
+}
