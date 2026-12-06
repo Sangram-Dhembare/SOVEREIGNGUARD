@@ -70,7 +70,7 @@ Flutter Android App (Clean Architecture + Riverpod)
 ## Repository Layout
 
 ```text
-Tachi/
+SOVEREIGNGUARD/
 ├── LICENSE
 ├── README.md
 ├── smart_contracts/              # Cancun-target Solidity contracts, @ethereumjs/evm tests, Signet scripts
@@ -105,6 +105,7 @@ npm test          # Runs 4 Cancun EVM unit tests (deploy, allow, blocks, escalat
 *(To redeploy fresh contracts: copy `.env.example` to `.env`, fund Signet keys via `https://faucet.tachibtc.com/signet`, and run `npm run deploy:signet`.)*
 
 ### 2. Agent Bridge (`agent_bridge/`)
+*(Requires `smart_contracts` Step 1 `npm run compile` first so `smart_contracts/artifacts/*.json` exist.)*
 ```bash
 cd agent_bridge
 cp .env.example .env   # Configure GEMINI_API_KEY and optional TACHI_MCP_TOKEN / contract overrides
@@ -124,7 +125,7 @@ flutter run
 ```
 - **Emulator:** Connects to `http://10.0.2.2:8080` automatically.
 - **Physical Device (USB):** Run `adb reverse tcp:8080 tcp:8080` (`autoDetect` probes `127.0.0.1:8080` automatically).
-- **Custom / LAN Endpoint:** Build with `--dart-define=BRIDGE_BASE_URL=http://<LAN_IP>:8080` or set it at runtime from the header network sheet.
+- **Custom / LAN Endpoint:** In debug builds, pass `--dart-define=BRIDGE_BASE_URL=http://<LAN_IP>:8080` or set it in the header network sheet. Release builds restrict cleartext `http://` to `127.0.0.1`, `localhost`, and `10.0.2.2` via `network_security_config.xml`, so use `https://` or `adb reverse` unless you allowlist your LAN IP locally.
 
 ### Verified Test Suite Summary
 - `smart_contracts` (`npm test`): **4/4 passed** (`GuardedVault` 3,508 bytes, 823,600 deploy gas; `MockSignetYieldPool` 1,036 bytes, 248,541 deploy gas)
